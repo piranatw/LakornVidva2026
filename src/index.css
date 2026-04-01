@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'SOV_YeeHor';
+  src: url('/assets/fonts/SOV_YeeHor.ttf') format('truetype');
+  font-display: swap;
+  size-adjust: 140%;
+  ascent-override: 90%;
+}
+
+@font-face {
+  font-family: 'CHULALONGKORN';
+  src: url('/assets/fonts/CHULALONGKORNReg.otf') format('opentype');
+  font-display: swap;
+}
+
+:root {
+  --primary-font: 'SOV_YeeHor', serif;
+  --primary-letter-spacing: 0.03em;
+}
+
+/* When in game route, use default system fonts instead */
+body.game-route {
+  --primary-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --primary-letter-spacing: normal;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  background-color: #000000;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #000000;
+  font-family: var(--primary-font);
+  letter-spacing: var(--primary-letter-spacing);
+}
+
+/* Safari workaround for SOV_YeeHor font metrics */
+@supports (background: -webkit-named-image(i)) {
+  body:not(.game-route) {
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.game-bg {
+  background-image: url('/assets/main_bg.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-color: #fdf6e3;
+  color: #2c1810;
+}
+
+.font-serif-bold {
+  font-family: var(--primary-font);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.font-sketchy {
+  font-family: var(--primary-font);
+}
+
+.font-chulalongkorn {
+  font-family: 'CHULALONGKORN', sans-serif;
+}
+
+/* Safari specific shifts for the custom font */
+@supports (background: -webkit-named-image(i)) {
+
+  body:not(.game-route) .font-serif-bold,
+  body:not(.game-route) .font-sketchy {
+    position: relative;
+    top: -0.05em;
+  }
+}
+
+
+.font-times {
+  font-family: "Times New Roman", Times, serif !important;
+}
+
+.SOV_YeeHor {
+  font-family: 'SOV_YeeHor', serif !important;
+}
+
+/* Custom Scrollbar for horizontal scrolling */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(44, 24, 16, 0.05);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(44, 24, 16, 0.2);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(44, 24, 16, 0.3);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Utility for safe area spacing */
+.safe-padding {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
